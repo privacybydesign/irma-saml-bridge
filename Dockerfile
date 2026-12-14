@@ -1,7 +1,7 @@
 ####################
 # Frontend assets
 ####################
-FROM node:24-slim AS assets
+FROM node:25-slim AS assets
 WORKDIR /app/assets
 
 COPY assets/package.json assets/yarn.lock ./
@@ -14,7 +14,7 @@ RUN yarn run build
 ####################
 # Go build
 ####################
-FROM golang:1.26.11 AS build
+FROM golang:1.27.4 AS build
 WORKDIR /app
 
 COPY go.mod go.sum ./
@@ -32,7 +32,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /irma-saml-bridge .
 ####################
 # Runtime image
 ####################
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 # The deployment (irma-saml-bridge-ops) starts the container with
 # "/bin/sh -c scripts/entrypoint.sh". That script creates /usr/local/keys and
