@@ -7,7 +7,7 @@
     "test": "parcel test.html"
   },
   "devDependencies": {
-    "browserslist": "^4.29.6",
+    "browserslist": "^4.30.0",
     "buffer": "^6.0.0",
     "events": "^3.1.0",
     "https-browserify": "^1.0.0",
